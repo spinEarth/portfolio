@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="hyeonsoo(spinEarth)의 반응형 웹 포트폴리오 - 순수 HTML, CSS, JavaScript로 제작">
+  <title>hyeonsoo | 포트폴리오</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='28' font-weight='bold' fill='%23ffffff'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts & Font Awesome (허용된 외부 폰트/아이콘) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="주 메뉴">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>hyeonsoo<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="다크 모드로 전환"
+          aria-pressed="false"
+        >
+          <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero 섹션 -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-content reveal">
+        <p class="hero-greeting">안녕하세요!</p>
+        <h1 class="hero-title">
+          저는 <span class="highlight">hyeonsoo</span>입니다.
+        </h1>
+        <p class="hero-subtitle">
+          <span id="typing-text" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true">|</span>
+        </p>
+        <p class="hero-description">
+          웹의 기본 동작 원리인 <strong>이벤트 → 상태 → 렌더링</strong> 흐름을 깊이 이해하고,
+          사용자 경험을 개선하는 프로젝트를 만들어갑니다.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            문의하기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About 섹션 -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">ABOUT ME</p>
+          <h2 class="section-title">저를 소개합니다</h2>
+        </header>
+
+        <div class="about-grid reveal">
+          <figure class="about-image-wrapper">
+            <img
+              src="images/profile.jpg"
+              alt="hyeonsoo의 GitHub 프로필 사진"
+              class="about-image"
+              width="351"
+              height="351"
+            >
+          </figure>
+
+          <article class="about-text">
+            <h3>기본기에 충실한 문제 해결형 개발자</h3>
+            <p>
+              충남대학교(Chungnam National University)에서 학습하며 웹 프론트엔드부터
+              Python 자동화, IoT(Arduino/C++), 모바일(Dart/Flutter)까지 다양한 분야의
+              프로젝트를 직접 구현해 왔습니다.
+            </p>
+            <p>
+              프레임워크에 의존하기 전에 순수 HTML, CSS, JavaScript만으로
+              시맨틱 마크업, 반응형 레이아웃, 비동기 API 통신과 상태 기반 UI 업데이트를
+              명확하게 설계하는 역량을 다지고 있습니다.
+            </p>
+            <ul class="about-highlights">
+              <li>
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>소속: Chungnam National University</span>
+              </li>
+              <li>
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub: <a href="https://github.com/spinEarth" target="_blank" rel="noopener noreferrer">@spinEarth</a></span>
+              </li>
+              <li>
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>관심 분야: 프론트엔드 아키텍처, 웹 인터랙션, 생산성 자동화</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">TECH STACK</p>
+          <h2 class="section-title">보유 기술</h2>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <i class="fa-brands fa-html5"></i>
+            </div>
+            <h3>Web Fundamentals</h3>
+            <p>시맨틱 HTML5 마크업, CSS Grid &amp; Flexbox 반응형 설계, CSS 변수 기반 다크 모드를 구현합니다.</p>
+            <ul class="skill-tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Responsive Design</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <i class="fa-brands fa-js"></i>
+            </div>
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM 조작, 이벤트 위임, Fetch API 비동기 처리, 상태-렌더링 패턴을 바닐라 JS로 구현합니다.</p>
+            <ul class="skill-tags">
+              <li>ES6+</li>
+              <li>Async / Await</li>
+              <li>DOM API</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <i class="fa-brands fa-python"></i>
+            </div>
+            <h3>Python &amp; Automation</h3>
+            <p>데이터 처리, 퀴즈 게임 로직, 웹 자동화 스크립트 등 실용적인 백엔드 및 CLI 도구를 개발합니다.</p>
+            <ul class="skill-tags">
+              <li>Python</li>
+              <li>Selenium</li>
+              <li>Automation</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3>App &amp; Embedded</h3>
+            <p>Dart 기반 캠퍼스 앱과 C++/Arduino 센서·블루투스 IoT 프로젝트 구현 경험을 보유하고 있습니다.</p>
+            <ul class="skill-tags">
+              <li>Dart</li>
+              <li>C++ / Arduino</li>
+              <li>Git / GitHub</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects 섹션 (GitHub API 연동) -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">GITHUB REPOSITORIES</p>
+          <h2 class="section-title">프로젝트</h2>
+          <p class="section-subtitle">
+            GitHub REST API를 통해 <strong>@spinEarth</strong> 저장소 목록을 실시간으로 불러옵니다.
+          </p>
+        </header>
+
+        <!-- 언어별 필터 (보너스 기능) -->
+        <div
+          class="project-filters reveal"
+          id="project-filters"
+          role="group"
+          aria-label="프로젝트 언어별 필터"
+        ></div>
+
+        <!-- 프로젝트 상태 / 카드 영역 -->
+        <div id="projects-container" class="projects-container" aria-live="polite">
+          <!-- JS에서 로딩 / 성공 / 에러 / 빈 상태 UI를 동적으로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">GET IN TOUCH</p>
+          <h2 class="section-title">문의하기</h2>
+          <p class="section-subtitle">협업 제안이나 궁금한 점이 있다면 메시지를 남겨주세요.</p>
+        </header>
+
+        <div class="contact-wrapper reveal">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name" class="form-label">
+                이름 <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="form-input"
+                placeholder="홍길동"
+                autocomplete="name"
+                required
+              >
+              <p class="error-message" id="name-error" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">
+                이메일 <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="form-input"
+                placeholder="example@email.com"
+                autocomplete="email"
+                required
+              >
+              <p class="error-message" id="email-error" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">
+                메시지 <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                class="form-input form-textarea"
+                rows="5"
+                placeholder="문의하실 내용을 입력해 주세요. (최소 10자 이상)"
+                required
+              ></textarea>
+              <p class="error-message" id="message-error" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              메시지 보내기
+            </button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-copy">&copy; 2026 hyeonsoo (spinEarth). All rights reserved.</p>
+      <ul class="footer-social">
+        <li>
+          <a
+            href="https://github.com/spinEarth"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub 프로필 바로가기"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" aria-label="문의 섹션으로 이동">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 이동 버튼 -->
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="페이지 맨 위로 이동"
+  >
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
