@@ -38,8 +38,15 @@
 - **빈 상태**: 표시할 저장소가 없을 때 `"표시할 프로젝트가 없습니다"` 안내 표시
 
 ### 5. 문의 폼 유효성 검사 (UX)
-- `input` 이벤트로 이름(2자 이상), 이메일 형식, 메시지(10자 이상)를 실시간 검증하여 필드 근처에 에러 메시지를 표시합니다.
+- `#contact-form` 단일 `input` 이벤트 위임 리스너로 이름(2자 이상), 이메일 형식, 메시지(10자 이상)를 실시간 검증하여 필드 근처에 에러 메시지를 표시합니다.
 - `submit` 시 `event.preventDefault()`로 기본 제출을 막고 전체 검증 통과 시 성공 메시지를 렌더링합니다.
+
+### 6. 이벤트 위임(Event Delegation) 패턴 적용
+개별 자식 요소마다 리스너를 반복 등록하지 않고 상위 컨테이너에 단일 `addEventListener`를 두고 `event.target.closest(...)`로 분기하여 메모리 사용과 동적 DOM 재바인딩 비용을 줄였습니다.
+- **내부 앵커 스크롤 & 메뉴 닫기**: `document` 단일 `click` 리스너(`handleDocumentClick`)로 모든 `a[href^="#"]` 부드러운 스크롤과 모바일 메뉴 닫기 처리
+- **프로젝트 언어 필터**: `#project-filters` 단일 `click` 리스너(`handleProjectFilterClick`)로 동적 생성되는 `.filter-btn` 클릭 처리
+- **API 재시도 버튼**: `#projects-container` 단일 `click` 리스너(`handleProjectsContainerClick`)로 에러 상태에서 동적 생성되는 `#retry-projects-btn` 처리
+- **폼 실시간 입력 검증**: `#contact-form` 단일 `input` 리스너(`handleFormInputDelegation`)로 각 입력 필드 검증 위임
 
 ---
 

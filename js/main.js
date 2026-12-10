@@ -38,7 +38,6 @@ const state = {
 // ============================================================================
 const siteHeader = document.querySelector('#site-header');
 const navMenu = document.querySelector('#nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
 const hamburgerBtn = document.querySelector('#hamburger-btn');
 const themeToggleBtn = document.querySelector('#theme-toggle-btn');
 const themeIcon = document.querySelector('#theme-icon');
@@ -141,21 +140,25 @@ const handleScroll = () => {
   scrollTopBtn.classList.toggle('visible', scrollY >= CONFIG.scrollTopThreshold);
 };
 
-const setupSmoothScroll = () => {
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
-  anchorLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const targetId = link.getAttribute('href');
-      if (!targetId || targetId === '#') return;
+/**
+ * 문서 레벨 이벤트 위임으로 내부 앵커(#...)의 부드러운 스크롤과 모바일 메뉴 닫기를 단일 리스너로 처리합니다.
+ */
+const handleDocumentClick = (event) => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor) return;
 
-      const targetSection = document.querySelector(targetId);
-      if (!targetSection) return;
+  const targetId = anchor.getAttribute('href');
+  if (!targetId || targetId === '#') return;
 
-      event.preventDefault();
-      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      closeMenu();
-    });
-  });
+  const targetSection = document.querySelector(targetId);
+  if (!targetSection) return;
+
+  event.preventDefault();
+  targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  if (anchor.classList.contains('nav-link')) {
+    closeMenu();
+  }
 };
 
 // ============================================================================
@@ -247,15 +250,18 @@ const renderProjectFilters = () => {
       return `<button type="button" class="filter-btn ${activeClass}" data-lang="${escapedLang}">${label}</button>`;
     })
     .join('');
+};
 
-  const filterButtons = projectFiltersEl.querySelectorAll('.filter-btn');
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.selectedLanguage = btn.dataset.lang || 'All';
-      renderProjectFilters();
-      renderProjects();
-    });
-  });
+/**
+ * 이벤트 위임: 상위 컨테이너(#project-filters)의 단일 리스너로 필터 버튼 클릭을 처리합니다.
+ */
+const handleProjectFilterClick = (event) => {
+  const filterBtn = event.target.closest('.filter-btn');
+  if (!filterBtn || !projectFiltersEl.contains(filterBtn)) return;
+
+  state.selectedLanguage = filterBtn.dataset.lang || 'All';
+  renderProjectFilters();
+  renderProjects();
 };
 
 const createProjectCardHtml = (repo) => {
@@ -336,11 +342,6 @@ const renderProjects = () => {
         </button>
       </div>
     `;
-
-    const retryBtn = projectsContainerEl.querySelector('#retry-projects-btn');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', fetchProjects);
-    }
     return;
   }
 
@@ -362,6 +363,16 @@ const renderProjects = () => {
 
   const cardsHtml = filteredProjects.map(createProjectCardHtml).join('');
   projectsContainerEl.innerHTML = `<div class="projects-grid">${cardsHtml}</div>`;
+};
+
+/**
+ * 이벤트 위임: 동적으로 생성되는 재시도 버튼(#retry-projects-btn) 클릭을 컨테이너에서 처리합니다.
+ */
+const handleProjectsContainerClick = (event) => {
+  const retryBtn = event.target.closest('#retry-projects-btn');
+  if (!retryBtn || !projectsContainerEl.contains(retryBtn)) return;
+
+  fetchProjects();
 };
 
 const fetchProjects = async () => {
@@ -486,8 +497,25 @@ const handleFormSubmit = (event) => {
   });
 };
 
+const FORM_FIELD_ERRORS = {
+  name: nameErrorEl,
+  email: emailErrorEl,
+  message: messageErrorEl
+};
+
+const handleFormInputDelegation = (event) => {
+  const inputEl = event.target.closest('.form-input');
+  if (!inputEl || !contactForm.contains(inputEl)) return;
+
+  const fieldName = inputEl.name;
+  const errorEl = FORM_FIELD_ERRORS[fieldName];
+  if (!errorEl) return;
+
+  handleFieldInput(fieldName, inputEl, errorEl);
+};
+
 // ============================================================================
-// 10. 초기화 및 이벤트 바인딩
+// 10. 초기화 및 이벤트 바인딩 (이벤트 위임 패턴 적용)
 // ============================================================================
 const bindEvents = () => {
   themeToggleBtn.addEventListener('click', toggleTheme);
@@ -506,22 +534,17 @@ const bindEvents = () => {
     }
   });
 
-  // 폼 실시간 입력 & 제출 검증
-  nameInput.addEventListener('input', () => handleFieldInput('name', nameInput, nameErrorEl));
-  emailInput.addEventListener('input', () => handleFieldInput('email', emailInput, emailErrorEl));
-  messageInput.addEventListener('input', () => handleFieldInput('message', messageInput, messageErrorEl));
+  // 이벤트 위임(Event Delegation): 상위 컨테이너에 단일 리스너 등록
+  document.addEventListener('click', handleDocumentClick);
+  projectFiltersEl.addEventListener('click', handleProjectFilterClick);
+  projectsContainerEl.addEventListener('click', handleProjectsContainerClick);
+  contactForm.addEventListener('input', handleFormInputDelegation);
   contactForm.addEventListener('submit', handleFormSubmit);
-
-  // 모바일 메뉴 링크 클릭 시 메뉴 닫기
-  navLinks.forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
 };
 
 const initApp = () => {
   initTheme();
   bindEvents();
-  setupSmoothScroll();
   setupScrollReveal();
   handleScroll();
   startTypingEffect();
